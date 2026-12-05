@@ -28,13 +28,34 @@
 .contact-form button{justify-self:start;border:0;background:var(--green);color:#fff;border-radius:9px;padding:11px 17px;font-weight:800}
 .placeholder-note{background:#fff8e8;border:1px solid #f1dfb6;color:#795a1d;padding:11px 13px;border-radius:10px;font-size:11px;line-height:1.6;margin-top:12px}
 @media(max-width:650px){.site-nav-inner{padding:0 15px;gap:19px}.info-grid{grid-template-columns:1fr}.info-card{padding:18px}}
-\n
+
+
 .owner-profile{display:flex;align-items:center;gap:20px;background:linear-gradient(135deg,#f0fbf4,#ffffff);border:1px solid #cfe9d8;border-radius:18px;padding:20px;margin-bottom:16px}
 .owner-photo{width:116px;height:116px;flex:0 0 116px;border-radius:50%;object-fit:cover;object-position:center 28%;border:4px solid #fff;box-shadow:0 0 0 2px #15945a,0 10px 24px #08744324}
 .owner-meta h3{font-size:21px;margin:0 0 5px;letter-spacing:-.5px}
 .owner-role{display:inline-block;color:#087443;background:#e1f5e8;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:850;letter-spacing:.5px}
 .owner-meta p{margin:9px 0 0;color:#68756e;font-size:12px;line-height:1.6}
 @media(max-width:520px){.owner-profile{gap:15px;padding:15px}.owner-photo{width:92px;height:92px;flex-basis:92px}.owner-meta h3{font-size:18px}}
+
+
+.admin-wrap{background:#f0faf4;border:1px solid #cfe8d8;border-radius:18px;padding:18px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.admin-head h3{margin:0;font-size:20px}
+.admin-tag{font-size:11px;font-weight:800;color:#087443;background:#dff5e7;padding:6px 10px;border-radius:30px}
+.admin-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.admin-form label{display:grid;gap:6px;color:#526158;font-size:12px;font-weight:750}
+.admin-form input,.admin-form select{width:100%;padding:11px;border:1px solid #dce9df;border-radius:10px;background:#fff;color:#17251d;min-width:0}
+.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:13px}
+.admin-btn{border:0;border-radius:10px;background:#087443;color:white;padding:11px 15px;font-weight:800}
+.admin-btn.secondary{background:#e4eee7;color:#24553a}
+.admin-product-list{display:grid;gap:8px;margin-top:15px}
+.admin-product-row{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #e1ece4;border-radius:11px;padding:10px}
+.admin-product-row .admin-product-name{flex:1;min-width:0}
+.admin-product-row small{display:block;color:#68756e;font-size:11px;margin-top:3px}
+.admin-product-row button{border:0;border-radius:8px;padding:8px 10px;font-weight:750;background:#e8f4ec;color:#087443}
+.admin-product-row button.delete{background:#fff0ef;color:#a33830}
+.admin-warning{margin-top:13px;background:#fff8e8;border:1px solid #f1dfb6;border-radius:10px;padding:11px 12px;color:#795a1d;font-size:12px;line-height:1.65}
+@media(max-width:600px){.admin-form{grid-template-columns:1fr}.admin-wrap{padding:14px}.admin-product-row{flex-wrap:wrap}}
 
 </style>
 </head>
@@ -51,7 +72,7 @@
     <a href="#productsSection">Shop</a>
     <a href="#about">About Us</a>
     <a href="#owner">Owner & Address</a>
-    <a href="#contact">Contact</a>
+    <a href="#contact">Contact</a><a href="#adminPanel">Admin Panel</a>
     <a href="#privacy">Privacy Policy</a>
     <a href="#terms">Terms</a>
   </div>
@@ -64,6 +85,29 @@
 </div></section>
 <section class="section" id="productsSection"><div class="section-head"><div><h2>Popular picks</h2><p>Explore a few sample products from Easy Mart.</p></div><div class="toolbar"><select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div><div class="products" id="productGrid"></div></section>
 
+
+<section class="section" id="adminPanel">
+  <div class="section-head"><div><h2>Easy Mart Admin Dashboard</h2><p>Manage sample storefront products from this browser.</p></div></div>
+  <div class="admin-wrap">
+    <div class="admin-head"><h3>Product Manager</h3><span class="admin-tag">LOCAL DEMO PANEL</span></div>
+    <form id="adminProductForm">
+      <div class="admin-form">
+        <label>Product name<input id="adminName" required maxlength="70" placeholder="e.g. Cotton T-Shirt"></label>
+        <label>Category<select id="adminCategory"><option>Fashion</option><option>Electronics</option><option>Home</option><option>Beauty</option><option>Grocery</option></select></label>
+        <label>Selling price (₹)<input id="adminPrice" type="number" min="1" max="1000000" required placeholder="499"></label>
+        <label>Old price (₹)<input id="adminOldPrice" type="number" min="0" max="1000000" placeholder="699"></label>
+        <label>Product emoji<input id="adminEmoji" maxlength="8" value="🛍️" placeholder="🛍️"></label>
+        <label>Product tag<input id="adminTag" maxlength="24" value="New" placeholder="New"></label>
+      </div>
+      <div class="admin-actions">
+        <button class="admin-btn" type="submit" id="adminSaveButton">＋ Add product</button>
+        <button class="admin-btn secondary" type="button" id="adminCancelEdit" style="display:none">Cancel edit</button>
+      </div>
+    </form>
+    <div class="admin-product-list" id="adminProductList"></div>
+    <div class="admin-warning"><strong>Important:</strong> This is a browser-only demo. Products are saved only in this device/browser and will not automatically appear for other visitors. There is no secure admin login or shared database yet. Do not enter payment details or customer personal information here. For a real store, connect a secure backend and proper authentication before accepting orders.</div>
+  </div>
+</section>
 <section class="section" id="about">
   <div class="section-head"><div><h2>About Easy Mart Shopping</h2><p>Know more about our store and what we stand for.</p></div></div>
   <div class="info-grid">
@@ -158,13 +202,14 @@
     <p><strong>Terms status:</strong> This is a starter template only. Add your actual shipping, return, cancellation, refund, and dispute policies and obtain appropriate legal review before accepting real orders.</p>
   </article>
 </section>
-\n<section class="newsletter"><div><h2>Get the latest from Easy Mart</h2><p>Sign up for store news and new-arrival updates.</p></div><form id="newsletterForm"><input type="email" required placeholder="Enter your email" aria-label="Email address"><button type="submit">Subscribe</button></form></section>
+
+<section class="newsletter"><div><h2>Get the latest from Easy Mart</h2><p>Sign up for store news and new-arrival updates.</p></div><form id="newsletterForm"><input type="email" required placeholder="Enter your email" aria-label="Email address"><button type="submit">Subscribe</button></form></section>
 </main>
 <footer class="footer"><div class="footer-inner"><div><h3>🟢 Easy Mart Shopping</h3><p>Your everyday shopping destination. Discover useful products across fashion, electronics, home, beauty and grocery — all in one place.</p></div><div><h4>Explore</h4><div class="footer-links"><a href="#productsSection">All products</a><a href="#categories">Categories</a><a href="#about">About Easy Mart</a></div></div><div><h4>Customer care</h4><div class="footer-links"><a href="#contact">Contact us</a><a href="#terms">Terms & Conditions</a><a href="#privacy">Privacy Policy</a></div></div></div><div class="copyright">© 2026 Easy Mart Shopping. Demo storefront — replace sample content before launch.</div></footer>
 <div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawer-head"><h2>Your cart</h2><button class="close" onclick="closeCart()">✕</button></div><div id="cartItems"></div><div class="cart-total"><span>Total</span><span id="cartTotal">₹0</span></div><button class="checkout" onclick="showToast('Checkout is a demo. Connect a secure order and payment backend before accepting orders.')">Continue to checkout</button><p class="note">Demo only: this cart works in your current browser session. No real order or payment is submitted.</p></aside></div>
 <div class="toast" id="toast"></div>
 <script>
-const products=[
+const sampleProducts=[
 {id:1,name:"Everyday Cotton T-Shirt",category:"Fashion",price:499,old:699,emoji:"👕",tag:"Bestseller",rating:"★★★★★"},
 {id:2,name:"Wireless Bluetooth Headphones",category:"Electronics",price:1299,old:1799,emoji:"🎧",tag:"Popular",rating:"★★★★☆"},
 {id:3,name:"Classic Sports Sneakers",category:"Fashion",price:1499,old:1999,emoji:"👟",tag:"New",rating:"★★★★★"},
@@ -174,6 +219,11 @@ const products=[
 {id:7,name:"Smart LED Desk Lamp",category:"Home",price:899,old:1199,emoji:"💡",tag:"New",rating:"★★★★☆"},
 {id:8,name:"Portable Power Bank",category:"Electronics",price:999,old:1399,emoji:"🔋",tag:"Bestseller",rating:"★★★★★"}
 ];
+let products;
+try { const savedProducts=JSON.parse(localStorage.getItem("easyMartProducts")||"null"); products=Array.isArray(savedProducts)?savedProducts:sampleProducts.slice(); }
+catch (_) { products=sampleProducts.slice(); }
+let editingProductId=null;
+function saveProducts(){localStorage.setItem("easyMartProducts",JSON.stringify(products));}
 let activeCategory="All",query="",cart={};
 const money=n=>"₹"+n.toLocaleString("en-IN");
 function renderProducts(){let list=products.filter(p=>(activeCategory==="All"||p.category===activeCategory)&&(p.name+" "+p.category).toLowerCase().includes(query.toLowerCase()));let sort=document.getElementById("sortSelect").value;if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);const grid=document.getElementById("productGrid");grid.innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-image"><span class="pill">${p.tag}</span>${p.emoji}</div><div class="product-info"><small>${p.category}</small><h3>${p.name}</h3><div class="rating">${p.rating} <span style="color:#8b968f">(${Math.floor(p.id*13+21)} reviews)</span></div><div class="price-row"><div><span class="price">${money(p.price)}</span><span class="old">${money(p.old)}</span></div><button class="add" onclick="addToCart(${p.id})">＋ Add</button></div></div></article>`).join(""):`<div class="empty">No products found. Try another search or category.</div>`}
@@ -190,7 +240,36 @@ function closeCart(){document.getElementById("cartOverlay").classList.remove("op
 let toastTimer;function showToast(msg){let el=document.getElementById("toast");el.textContent=msg;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600)}
 
 document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();showToast("Thanks! Contact form is a demo and is not connected yet.");e.target.reset()});
-\ndocument.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("Thanks! Newsletter signup will work after email service setup.");e.target.reset()});
+
+document.getElementById("newsletterForm").addEventListener("submit",e=>{e.preventDefault();showToast("Thanks! Newsletter signup will work after email service setup.");e.target.reset()});
+
+function escapeAdminText(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function renderAdminProducts(){
+ const host=document.getElementById("adminProductList"); if(!host)return;
+ host.innerHTML=products.map(p=>`<div class="admin-product-row"><span style="font-size:25px">${p.emoji||"🛍️"}</span><div class="admin-product-name"><strong>${escapeAdminText(p.name)}</strong><small>${escapeAdminText(p.category)} · ${money(p.price)}</small></div><button type="button" onclick="editAdminProduct(${p.id})">Edit</button><button type="button" class="delete" onclick="deleteAdminProduct(${p.id})">Delete</button></div>`).join("");
+}
+function resetAdminForm(){editingProductId=null;document.getElementById("adminProductForm").reset();document.getElementById("adminEmoji").value="🛍️";document.getElementById("adminTag").value="New";document.getElementById("adminSaveButton").textContent="＋ Add product";document.getElementById("adminCancelEdit").style.display="none";}
+function editAdminProduct(id){
+ const p=products.find(x=>x.id===id);if(!p)return;editingProductId=id;
+ document.getElementById("adminName").value=p.name;document.getElementById("adminCategory").value=p.category;
+ document.getElementById("adminPrice").value=p.price;document.getElementById("adminOldPrice").value=p.old||"";
+ document.getElementById("adminEmoji").value=p.emoji||"🛍️";document.getElementById("adminTag").value=p.tag||"New";
+ document.getElementById("adminSaveButton").textContent="Save changes";document.getElementById("adminCancelEdit").style.display="inline-block";
+ document.getElementById("adminPanel").scrollIntoView({behavior:"smooth"});
+}
+function deleteAdminProduct(id){if(!confirm("Delete this product from this browser?"))return;products=products.filter(p=>p.id!==id);saveProducts();renderProducts();renderAdminProducts();updateCart();}
+document.getElementById("adminProductForm").addEventListener("submit",e=>{
+ e.preventDefault();const name=document.getElementById("adminName").value.trim(),category=document.getElementById("adminCategory").value;
+ const price=Number(document.getElementById("adminPrice").value),old=Number(document.getElementById("adminOldPrice").value)||0;
+ const emoji=document.getElementById("adminEmoji").value.trim()||"🛍️",tag=document.getElementById("adminTag").value.trim()||"New";
+ if(!name||!Number.isFinite(price)||price<1){showToast("Enter a product name and valid price.");return;}
+ if(editingProductId!==null){const p=products.find(x=>x.id===editingProductId);if(p)Object.assign(p,{name,category,price,old,emoji,tag});showToast("Product updated in this browser.");}
+ else{const id=products.reduce((m,p)=>Math.max(m,Number(p.id)||0),0)+1;products.push({id,name,category,price,old,emoji,tag,rating:"★★★★☆"});showToast("Product added in this browser.");}
+ saveProducts();resetAdminForm();renderProducts();renderAdminProducts();
+});
+document.getElementById("adminCancelEdit").addEventListener("click",resetAdminForm);
+renderAdminProducts();
+
 renderProducts();updateCart();
 </script>
 </body>
